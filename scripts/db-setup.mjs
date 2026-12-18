@@ -3,7 +3,7 @@ import fs from "node:fs";
 import pg from "pg";
 import dotenv from "dotenv";
 
-dotenv.config({ path: ".env.local" });
+dotenv.config({ path: ".env.local", quiet: true });
 net.setDefaultAutoSelectFamilyAttemptTimeout(2000);
 
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
