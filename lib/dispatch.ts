@@ -189,3 +189,20 @@ export function parseId(v: string) {
   if (!Number.isInteger(n) || n <= 0) throw badRequest("Invalid id");
   return n;
 }
+
+/** Moves an in-transit stop to be the next one after the current stop, then refreshes ETAs. */
+export async function prioritizeStop(c: PoolClient, actor: string, shipmentId: number) {
+  const s = (await c.query("SELECT id, route_id, status FROM shipments WHERE id = $1 FOR UPDATE", [shipmentId])).rows[0];
+  if (!s) throw notFound("Shipment");
+  if (s.status !== "in_transit") throw conflict(`Only in-transit stops can be moved (this one is ${s.status})`);
+  const open = (await c.query("SELECT id, status FROM shipments WHERE route_id = $1 AND status IN ('out_for_delivery','in_transit') ORDER BY stop_seq FOR UPDATE", [s.route_id])).rows;
+  const current = open.filter((x) => x.status === "out_for_delivery").map((x) => x.id);
+  const rest = open.filter((x) => x.status === "in_transit" && x.id !== shipmentId).map((x) => x.id);
+  const base = (await c.query("SELECT COALESCE(min(stop_seq), 1) AS m FROM shipments WHERE route_id = $1 AND status IN ('out_for_delivery','in_transit')", [s.route_id])).rows[0].m;
+  const order = [...current, shipmentId, ...rest];
+  for (let i = 0; i < order.length; i++) await c.query("UPDATE shipments SET stop_seq = $2 WHERE id = $1", [order[i], 1000 + i]);
+  for (let i = 0; i < order.length; i++) await c.query("UPDATE shipments SET stop_seq = $2 WHERE id = $1", [order[i], Number(base) + i]);
+  await recomputeRoute(c, s.route_id);
+  await audit(c, actor, "route.stop_prioritized", "shipment", String(shipmentId), { route: s.route_id });
+  return { routeId: s.route_id as number, order };
+}

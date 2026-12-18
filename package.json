@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:setup": "node scripts/db-setup.mjs",
     "db:seed": "node scripts/gen-seed.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "vitest run evals"
   },
   "dependencies": {
     "@ai-sdk/groq": "^4.0.99",

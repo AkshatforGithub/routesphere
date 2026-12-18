@@ -75,7 +75,7 @@ S.push(mkShipment({ depot: "DEP-N", status: "delivered", route: 1, seq: 1, winSt
 S.push(mkShipment({ depot: "DEP-N", status: "delivered", route: 1, seq: 2, winStart: -80, deliveredAt: -62 }));
 S.push(mkShipment({ depot: "DEP-N", status: "out_for_delivery", route: 1, seq: 3, winStart: -10, eta: 12, customer: "CUS-LAKE" }));
 S.push(mkShipment({ depot: "DEP-N", status: "in_transit", route: 1, seq: 4, winStart: 30, eta: 41 }));
-S.push(mkShipment({ depot: "DEP-N", status: "in_transit", route: 1, seq: 5, winStart: 60, eta: 70, customer: "CUS-LAKE" }));
+S.push(mkShipment({ depot: "DEP-N", status: "in_transit", route: 1, seq: 5, winStart: -20, winLen: 55, eta: 70, delayed: true, customer: "CUS-LAKE" }));
 // Route 2 (TRK-03, active): 1 delivered, 1 out for delivery and late, 2 in transit
 S.push(mkShipment({ depot: "DEP-S", status: "delivered", route: 2, seq: 1, winStart: -100, deliveredAt: -95, weight: 640 }));
 S.push(mkShipment({ depot: "DEP-S", status: "out_for_delivery", route: 2, seq: 2, winStart: -70, eta: 8, delayed: true, customer: "CUS-HARB", weight: 820,
