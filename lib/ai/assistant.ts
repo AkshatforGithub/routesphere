@@ -47,7 +47,7 @@ export async function* runAssistant(u: User, raw: unknown, signal?: AbortSignal)
   const provider = getProvider();
   const screen = screenQuestion(question);
   const sources = screen.blocked ? [] : await retrieve(u, question);
-  yield { type: "meta", correlationId, promptVersion: prompt.id, provider: provider.name, model: provider.model, sources: sources.map(({ text: _t, ...s }) => s) };
+  yield { type: "meta", correlationId, promptVersion: prompt.id, provider: provider.name, model: provider.model, sources: sources.map((s) => ({ tag: s.tag, ref: s.ref, label: s.label })) };
 
   const log = async (status: string, extra: { tokensIn?: number; tokensOut?: number; error?: string } = {}) =>
     (await q1<{ id: number }>(

@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0e1417;
+  --color-deep: #0b1114;
+  --color-panel: #151d21;
+  --color-raised: #1c272d;
+  --color-line: #24313a;
+  --color-soft: #1f2a30;
+  --color-fg: #e6edf0;
+  --color-muted: #8fa3ad;
+  --color-dim: #b7c6cd;
+  --color-teal: #2bd4b4;
+  --color-amber: #f5a524;
+  --color-sky: #5b8def;
+  --color-coral: #ff6b5e;
+  --color-leaf: #7fb77e;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body { background: var(--color-ink); color: var(--color-fg); color-scheme: dark; }
+body { font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 2.25rem; padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;
+  border: 1px solid var(--color-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer;
+  &:hover { background: var(--color-raised); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+@utility btn-primary {
+  background: var(--color-teal); color: var(--color-ink); border-color: var(--color-teal); font-weight: 600;
+  &:hover { background: #5fe0c7; }
+}
+@utility btn-warn {
+  border-color: var(--color-amber); color: var(--color-amber);
+}
+@utility input {
+  width: 100%; min-height: 2.25rem; padding: 0.4rem 0.65rem; border-radius: 6px; font-size: 0.875rem;
+  background: var(--color-deep); color: var(--color-fg); border: 1px solid var(--color-line);
+  &::placeholder { color: #6d808a; }
+}
+@utility card {
+  background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 8px;
+}
+@utility label {
+  display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 0.3rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.leaflet-container { background: var(--color-deep); font-family: var(--font-sans); }
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(0.92) saturate(0.35); }
+.leaflet-control-attribution { background: rgba(14, 20, 23, 0.8) !important; color: var(--color-muted) !important; }
+.leaflet-control-attribution a { color: var(--color-dim) !important; }
+.leaflet-bar a { background: var(--color-panel) !important; color: var(--color-fg) !important; border-color: var(--color-line) !important; }
+.veh-label { background: rgba(14, 20, 23, 0.85); color: var(--color-fg); border: 1px solid var(--color-line); border-radius: 4px; padding: 1px 5px; font: 500 11px var(--font-mono); white-space: nowrap; }
