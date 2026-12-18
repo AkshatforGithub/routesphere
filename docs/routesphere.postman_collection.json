@@ -1,0 +1,1321 @@
+{
+  "info": {
+    "name": "RouteSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "user",
+      "value": "u-dispatch"
+    }
+  ],
+  "item": [
+    {
+      "name": "Ops",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Liveness and database readiness"
+          }
+        },
+        {
+          "name": "GET /api/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "me"
+              ]
+            },
+            "description": "Current demo user"
+          }
+        },
+        {
+          "name": "GET /api/users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Demo accounts for the login screen"
+          }
+        },
+        {
+          "name": "GET /api/analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "analytics"
+              ]
+            },
+            "description": "KPIs, status and depot breakdown, GPS quality, route load (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/audit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "audit"
+              ]
+            },
+            "description": "Audit log (roles: admin)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipments",
+      "item": [
+        {
+          "name": "GET /api/shipments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments"
+              ]
+            },
+            "description": "List shipments visible to the caller (paginated)"
+          }
+        },
+        {
+          "name": "POST /api/shipments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-customer"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"Lakeview Pharmacy #11\",\n  \"address\": \"2400 N Clark St, Chicago\",\n  \"weightKg\": 42,\n  \"windowStart\": \"2026-12-18T15:00:00Z\",\n  \"windowEnd\": \"2026-12-18T17:00:00Z\",\n  \"notes\": \"Dock 2\"\n}"
+            },
+            "description": "Create a shipment order (geocodes the address if no coordinates) (roles: customer, warehouse, dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/shipments/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1"
+              ]
+            },
+            "description": "Shipment with history, proof and label (404 if not visible)"
+          }
+        },
+        {
+          "name": "POST /api/shipments/{id}/receive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-warehouse"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/receive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "receive"
+              ]
+            },
+            "description": "Receive inbound or returned shipment at the depot (roles: warehouse, dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/shipments/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-warehouse"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "cancel"
+              ]
+            },
+            "description": "Cancel before it leaves the depot (roles: warehouse, dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/shipments/{id}/load",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-warehouse"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/load",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "load"
+              ]
+            },
+            "description": "Warehouse loading scan (assigned -> picked_up) (roles: warehouse, admin)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dispatch",
+      "item": [
+        {
+          "name": "POST /api/shipments/{id}/unassign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/unassign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "unassign"
+              ]
+            },
+            "description": "Return an assigned shipment to the dispatch queue (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/dispatch/assign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatch/assign",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dispatch",
+                "assign"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shipmentIds\": [\n    14,\n    15\n  ],\n  \"vehicleId\": \"VAN-07\",\n  \"driverId\": \"DRV-2\",\n  \"expectedVersions\": {\n    \"14\": 2\n  }\n}"
+            },
+            "description": "Assign received shipments to a vehicle and driver; sequences the route. Locks rows, so concurrent assignment yields one 200 and one 409. (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/routes/plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/routes/plan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routes",
+                "plan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"start\": {\n    \"lat\": 41.94,\n    \"lng\": -87.655\n  },\n  \"startTime\": 1797600000000,\n  \"capacityKg\": 900,\n  \"stops\": [\n    {\n      \"id\": 1,\n      \"lat\": 41.95,\n      \"lng\": -87.64,\n      \"weightKg\": 40,\n      \"windowStart\": 1797600000000,\n      \"windowEnd\": 1797607200000\n    }\n  ]\n}"
+            },
+            "description": "Optimizer preview: sequence stops with capacity and time windows (no writes) (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/routes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routes"
+              ]
+            },
+            "description": "Open routes with stops and latest vehicle position (scoped by role)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "item": [
+        {
+          "name": "POST /api/shipments/{id}/label",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-warehouse"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/label",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "label"
+              ]
+            },
+            "description": "Create a sandbox carrier label; same Idempotency-Key returns the same label (roles: warehouse, dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            },
+            "description": "Notification outbox (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/notifications/process",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/process",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "process"
+              ]
+            },
+            "description": "Send due messages (retries with exponential backoff, dead after 4 attempts) (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/notifications/{id}/retry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/1/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "1",
+                "retry"
+              ]
+            },
+            "description": "Requeue a dead message (roles: admin)"
+          }
+        },
+        {
+          "name": "GET /api/settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "settings"
+              ]
+            },
+            "description": "Runtime switches (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "PUT /api/settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/settings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "settings"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notify_mode\": \"flaky\",\n  \"geocode_mode\": \"ok\",\n  \"ai_enabled\": \"true\",\n  \"assistant_prompt\": \"ops-assistant@v2\"\n}"
+            },
+            "description": "Change failure injection, AI kill switch, prompt version (roles: admin)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delivery",
+      "item": [
+        {
+          "name": "POST /api/shipments/{id}/proof",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-driver"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/proof",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "proof"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipientName\": \"Front desk\",\n  \"signature\": \"data:image/png;base64,...\",\n  \"photo\": \"data:image/jpeg;base64,...\"\n}"
+            },
+            "description": "Proof of delivery (signature + optional photo); delivers and advances the route (roles: driver (own route))"
+          }
+        },
+        {
+          "name": "POST /api/shipments/{id}/fail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-driver"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/shipments/1/fail",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "1",
+                "fail"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Business closed\"\n}"
+            },
+            "description": "Failed delivery attempt with reason (roles: driver (own route))"
+          }
+        },
+        {
+          "name": "POST /api/routes/{id}/start",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-driver"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/routes/1/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "routes",
+                "1",
+                "start"
+              ]
+            },
+            "description": "Driver starts a fully loaded route (roles: driver (own route))"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tracking",
+      "item": [
+        {
+          "name": "POST /api/eta/check",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/eta/check",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "eta",
+                "check"
+              ]
+            },
+            "description": "Recompute ETAs, flag delays, queue one notification per shipment window (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/gps/events",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-driver"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gps/events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gps",
+                "events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"events\": [\n    {\n      \"eventId\": \"VAN-12-1797600000\",\n      \"vehicleId\": \"VAN-12\",\n      \"lat\": 41.93,\n      \"lng\": -87.65,\n      \"speedKmh\": 30,\n      \"recordedAt\": \"2026-12-18T15:00:00Z\"\n    }\n  ]\n}"
+            },
+            "description": "Ingest GPS events (batch). Duplicates ignored, late events kept without moving the position, impossible points rejected. (roles: driver (own vehicle), dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/gps/simulate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gps/simulate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gps",
+                "simulate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"duplicate\": true,\n  \"outOfOrder\": true,\n  \"badPoint\": true\n}"
+            },
+            "description": "Simulated feed tick; optional duplicate/outOfOrder/badPoint injection (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/gps/recent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/gps/recent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "gps",
+                "recent"
+              ]
+            },
+            "description": "Recent fleet GPS events (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/vehicles/{id}/history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/1/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles",
+                "1",
+                "history"
+              ]
+            },
+            "description": "Location history (audited) (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/track/{code}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/track/{{trackingCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "track",
+                "{{trackingCode}}"
+              ]
+            },
+            "description": "Public tracking: status, ETA, history; vehicle position only while out for delivery, rounded"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fleet",
+      "item": [
+        {
+          "name": "GET /api/vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vehicles"
+              ]
+            },
+            "description": "Vehicles with status, service due, route and position (roles: dispatcher, admin, warehouse)"
+          }
+        },
+        {
+          "name": "GET /api/drivers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/drivers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "drivers"
+              ]
+            },
+            "description": "Drivers and their open route (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "GET /api/maintenance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenance"
+              ]
+            },
+            "description": "Maintenance records (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/maintenance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenance"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"VAN-07\",\n  \"kind\": \"service\",\n  \"scheduledFor\": \"2026-12-20\",\n  \"takeOffRoad\": false\n}"
+            },
+            "description": "Schedule maintenance, optionally taking the vehicle off the road (roles: admin)"
+          }
+        },
+        {
+          "name": "POST /api/maintenance/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/maintenance/1/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "maintenance",
+                "1",
+                "complete"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cost\": 410\n}"
+            },
+            "description": "Complete work; returns vehicle to service, resets service due (roles: admin)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "POST /api/ai/ask",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Which shipments are delayed?\",\n  \"history\": []\n}"
+            },
+            "description": "Streaming assistant (NDJSON: meta with sources, delta text, done with cleaned answer and citations). Role-scoped retrieval; falls back to records when the provider is down. (roles: any signed-in user)"
+          }
+        },
+        {
+          "name": "POST /api/ai/feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/feedback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "feedback"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aiRequestId\": 1,\n  \"helpful\": false,\n  \"correction\": \"SHP-10467 is on TRK-03\"\n}"
+            },
+            "description": "Rate an answer or send a correction"
+          }
+        },
+        {
+          "name": "GET /api/ai/requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-admin"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/requests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "requests"
+              ]
+            },
+            "description": "AI observability: latency, tokens, fallbacks, feedback (metadata only) (roles: admin)"
+          }
+        },
+        {
+          "name": "GET /api/ai/tools",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/tools",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "tools"
+              ]
+            },
+            "description": "Tool catalog (MCP-style tools/list) with JSON schemas and scopes"
+          }
+        },
+        {
+          "name": "POST /api/ai/tools/call",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "{{user}}"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/tools/call",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "tools",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"get_delayed_shipments\",\n  \"arguments\": {\n    \"limit\": 3\n  }\n}"
+            },
+            "description": "Call a read-only tool (MCP-style tools/call); write tools are refused here"
+          }
+        },
+        {
+          "name": "GET /api/ai/agent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/agent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "agent"
+              ]
+            },
+            "description": "Recent delay-triage runs (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/ai/agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/agent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "agent"
+              ]
+            },
+            "description": "Start a delay-triage run (stops at awaiting_approval) (roles: dispatcher, admin)"
+          }
+        },
+        {
+          "name": "POST /api/ai/agent/{id}/decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-demo-user",
+                "value": "u-dispatch"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/agent/1/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "agent",
+                "1",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approve\": true\n}"
+            },
+            "description": "Approve (executes each action once) or reject a proposal (roles: dispatcher, admin)"
+          }
+        }
+      ]
+    }
+  ]
+}

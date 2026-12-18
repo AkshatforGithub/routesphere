@@ -10,7 +10,8 @@
     "db:setup": "node scripts/db-setup.mjs",
     "db:seed": "node scripts/gen-seed.mjs",
     "test": "vitest run",
-    "eval": "vitest run evals"
+    "eval": "vitest run evals",
+    "docs:api": "node --no-warnings scripts/postman.mts"
   },
   "dependencies": {
     "@ai-sdk/groq": "^4.0.99",
