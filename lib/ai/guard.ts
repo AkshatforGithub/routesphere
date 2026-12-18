@@ -21,7 +21,7 @@ export const redact = (s: string) => s.replace(EMAIL, "[email]").replace(PHONE, 
 
 /** Output check: drop links and HTML, redact contact details, keep only citations that exist. */
 export function cleanAnswer(text: string, sourceCount: number) {
-  let t = redact(text).replace(/<[^>]+>/g, "").replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, "$1");
+  let t = redact(text).replace(/<[^>]+>/g, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, "$1");
   t = t.replace(/\[S(\d+)\]/g, (m, n) => (Number(n) >= 1 && Number(n) <= sourceCount ? m : ""));
   const cited = [...new Set([...t.matchAll(/\[S(\d+)\]/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
   return { text: t.trim(), cited };

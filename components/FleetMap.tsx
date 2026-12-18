@@ -40,10 +40,11 @@ export default function FleetMap({ routes = [], points = [], selected, height = 
         bounds.push([lat, lng]);
         return m;
       };
+      const pointsOnly = points.length > 0 && routes.length === 0;
       for (const [id, [lat, lng]] of Object.entries(DEPOTS)) {
         L.marker([lat, lng], { icon: L.divIcon({ className: "", html: `<div style="width:14px;height:14px;background:#e6edf0;border:2px solid #0b1114"></div>`, iconSize: [14, 14] }) })
           .bindTooltip(id === "DEP-N" ? "Depot North" : "Depot South", { className: "veh-label", direction: "right", offset: [8, 0] }).addTo(g);
-        bounds.push([lat, lng]);
+        if (!pointsOnly) bounds.push([lat, lng]);
       }
       routes.forEach((r, i) => {
         const color = COLORS[i % COLORS.length];
@@ -63,7 +64,10 @@ export default function FleetMap({ routes = [], points = [], selected, height = 
         dot(p.lat, p.lng, color, p.kind === "vehicle" ? 9 : 6, p.kind !== "dest", p.label, p.kind === "vehicle");
       }
       if (!fitted.current && bounds.length > 1) {
-        map.current!.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        map.current!.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+        fitted.current = true;
+      } else if (!fitted.current && bounds.length === 1) {
+        map.current!.setView(bounds[0], 14);
         fitted.current = true;
       }
     })();
